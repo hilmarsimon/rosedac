@@ -10,8 +10,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 cover = f.make_cover()
 cq.exporters.export(cover, f"{OUT}/RD160_Deckel.step")
 cq.exporters.export(f.make_bottom(), f"{OUT}/RD160_Bodenplatte.step")
-cq.exporters.export(f.make_side_panel(1), f"{OUT}/RD160_Seitenteil_rechts.step")
-cq.exporters.export(f.make_side_panel(-1), f"{OUT}/RD160_Seitenteil_links.step")
+cq.exporters.export(f.make_side_panel(1), f"{OUT}/RD160_Seitenteil.step")   # Gleichteil 2x (links = rechts um 180° gedreht)
 
 side_len = f.FL_Z0 - f.Z_REAR
 asm = (cq.Assembly()

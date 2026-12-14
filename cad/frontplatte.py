@@ -633,7 +633,7 @@ def make_cover():
     return c
 
 
-BOT_FRONT_Z = FL_Z0 - TAB_L - 8.0      # vordere Bodenschrauben in der unteren Wulst, hinter der Laschentasche
+BOT_FRONT_Z = FL_Z0 - (COVER_SCREW_Z - Z_REAR)   # vordere Bodenschrauben in der Wulst, Spiegelbild der hinteren (Gleichteil Seitenteil), hinter der Laschentasche
 
 
 def bot_front_points():
@@ -704,36 +704,41 @@ def side_profile_face(sx):
 
 
 def make_side_panel(sx):
-    """Seitenteil (C-Profil, Wand volle Höhe) volle Länge mit Absätzen für die Frontlaschen, Gewinden und Rückwandanschluss."""
+    """Seitenteil (C-Profil, Wand volle Höhe) volle Länge mit Absätzen für die Frontlaschen, Gewinden und Rückwandanschluss.
+    Gleichteil links/rechts: alle Bearbeitungen symmetrisch zur Längsmitte (vorn = hinten), daher ist das linke Teil das
+    rechte um 180° um die Hochachse gedreht -> ein Teil, zweimal bestellt. Am jeweils anderen Ende bleiben Taschen,
+    Block und Bohrungen ungenutzt."""
     yT, yB = H / 2 - COVER_T, -H / 2 + BOT_IN   # yB: Unterkante untere Wulst
     L = FL_Z0 - Z_REAR
+    zc = (FL_Z0 + Z_REAR) / 2
+    mz = lambda s: s.mirror("XY", cq.Vector(0, 0, zc))   # vorn <-> hinten
     p = cq.Workplane("XY").workplane(offset=Z_REAR).add(side_profile_face(sx)).toPending().extrude(L)
+    # Mittelblock (Wulstbreite) für die seitliche Rückwandschraube, an beiden Enden
+    xb = sx * (W / 2 - SIDE_T - BEAD_W / 2)
+    boss = (cq.Workplane("XY").box(BEAD_W + 0.2, SIDE_BOSS_H, SIDE_BOSS_D, centered=(True, True, False))
+            .translate((xb + sx * 0.1, RP_SIDE_Y, Z_REAR + RP_T)).val())
+    p = p.union(cq.Workplane("XY").add(boss)).union(cq.Workplane("XY").add(mz(boss)))
     uc = W / 2 - (SIDE_T + SIDE_W) / 2
+    t = []
     for sy, yf in ((1, yT), (-1, yB)):
         # Absatz vorn für die Lasche
-        p = p.cut(cq.Workplane("XY").box(BEAD_W + 0.02, TAB_T + 0.01, TAB_L + 0.3 + 0.01, centered=(True, True, False))
-                  .translate((sx * uc, yf - sy * (TAB_T / 2 - 0.005), FL_Z0 - TAB_L - 0.3)))
+        t.append(cq.Workplane("XY").box(BEAD_W + 0.02, TAB_T + 0.01, TAB_L + 0.3 + 0.01, centered=(True, True, False))
+                 .translate((sx * uc, yf - sy * (TAB_T / 2 - 0.005), FL_Z0 - TAB_L - 0.3)).val())
         # Wulst hinten um die Rückwanddicke kürzer
-        p = p.cut(cq.Workplane("XY").box(BEAD_W + 0.02, BEAD_H + 0.02, RP_T + 0.01, centered=(True, True, False))
-                  .translate((sx * (W / 2 - SIDE_T - BEAD_W / 2 - 0.01), yf - sy * BEAD_H / 2, Z_REAR - 0.01)))
+        t.append(cq.Workplane("XY").box(BEAD_W + 0.02, BEAD_H + 0.02, RP_T + 0.01, centered=(True, True, False))
+                 .translate((sx * (W / 2 - SIDE_T - BEAD_W / 2 - 0.01), yf - sy * BEAD_H / 2, Z_REAR - 0.01)).val())
         # Gewinde M3: Lasche (senkrecht), Deckel/Boden (senkrecht), Rückwand (axial)
-        p = p.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(1.25, 6.0, cq.Vector(sx * (W / 2 - TAB_SCREW_U), yf - sy * TAB_T,
-                                                                                TAB_SCREW_Z), cq.Vector(0, -sy, 0))))
+        t.append(cq.Solid.makeCylinder(1.25, 6.0, cq.Vector(sx * (W / 2 - TAB_SCREW_U), yf - sy * TAB_T, TAB_SCREW_Z),
+                                       cq.Vector(0, -sy, 0)))
         xc = sx * (W / 2 - COVER_SCREW_U)
         if sy > 0:   # Deckelschraube von unten: Ø3,4 durch die Wulst, Senkung Ø6,5 x 3 von unten
-            p = p.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(1.7, BEAD_H + 0.2, cq.Vector(xc, yf - BEAD_H - 0.1, COVER_SCREW_Z),
-                                                                   cq.Vector(0, 1, 0))))
-            p = p.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(3.25, 3.0, cq.Vector(xc, yf - BEAD_H - 0.01, COVER_SCREW_Z),
-                                                                   cq.Vector(0, 1, 0))))
-        else:        # Bodenblech: Gewinde M3 von unten, hinten und vorn
-            for zz in (COVER_SCREW_Z, BOT_FRONT_Z):
-                p = p.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(1.25, 7.0, cq.Vector(xc, yf, zz), cq.Vector(0, 1, 0))))
-    # Mittelblock hinten (Wulstbreite) für die seitliche Rückwandschraube, Gewinde M3 axial 7 tief
-    xb = sx * (W / 2 - SIDE_T - BEAD_W / 2)
-    p = p.union(cq.Workplane("XY").box(BEAD_W + 0.2, SIDE_BOSS_H, SIDE_BOSS_D, centered=(True, True, False))
-                .translate((xb + sx * 0.1, RP_SIDE_Y, Z_REAR + RP_T)))
-    p = p.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(1.25, 7.0, cq.Vector(sx * (W / 2 - REAR_SCREW_U), RP_SIDE_Y,
-                                                                                Z_REAR + RP_T), cq.Vector(0, 0, 1))))
+            t.append(cq.Solid.makeCylinder(1.7, BEAD_H + 0.2, cq.Vector(xc, yf - BEAD_H - 0.1, COVER_SCREW_Z), cq.Vector(0, 1, 0)))
+            t.append(cq.Solid.makeCylinder(3.25, 3.0, cq.Vector(xc, yf - BEAD_H - 0.01, COVER_SCREW_Z), cq.Vector(0, 1, 0)))
+        else:        # Bodenblech: Gewinde M3 von unten (vorn = Spiegelbild von hinten, siehe BOT_FRONT_Z)
+            t.append(cq.Solid.makeCylinder(1.25, 7.0, cq.Vector(xc, yf, COVER_SCREW_Z), cq.Vector(0, 1, 0)))
+    t.append(cq.Solid.makeCylinder(1.25, 7.0, cq.Vector(sx * (W / 2 - REAR_SCREW_U), RP_SIDE_Y, Z_REAR + RP_T),
+                                   cq.Vector(0, 0, 1)))
+    p = p.cut(_fused(t + [mz(s_) for s_ in t]))
     return cq.Workplane("XY").add(p.val().Solids()[0])
 
 
