@@ -778,6 +778,11 @@ def _hole_solid(h):
     raise ValueError(h[0])
 
 
+def _fused(tools):
+    """Schneidwerkzeuge vorher vereinigen: Compound aus überlappenden Solids (Bohrung + Senkung) schneidet OCCT nur teilweise."""
+    return cq.Workplane("XY").add(tools[0].fuse(*tools[1:]).clean())
+
+
 def make_rear_panel():
     """Rückwand 4 mm zwischen den Seitenteil-Wänden, hinter den Wulsten: 10 Senkbohrungen M3 + Anschlussausschnitte (RP_CONN)."""
     r = (cq.Workplane("XY").box(W - 2 * SIDE_T - 0.2, RP_YT - RP_YB, RP_T, centered=(True, True, False))
@@ -789,7 +794,7 @@ def make_rear_panel():
         tools.append(cq.Solid.makeCylinder(1.7, RP_T + 0.2, cq.Vector(-v, y, Z_REAR - 0.1), cq.Vector(0, 0, 1)))
         tools.append(cq.Solid.makeCone(3.3, 1.5, 1.8, cq.Vector(-v, y, Z_REAR - 0.01), cq.Vector(0, 0, 1)))
     tools += [_hole_solid(h) for c in RP_CONN for h in rp_holes(c)]
-    r = r.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(tools)))
+    r = r.cut(_fused(tools))
     return cq.Workplane("XY").add(r.val().Solids()[0])
 
 
@@ -810,7 +815,7 @@ def make_crossbar(top):
     for v, y in rear_screw_points():
         if y0 < y < y0 + QL_H:
             tools.append(cq.Solid.makeCylinder(1.25, 7.0, cq.Vector(-v, y, z0 - 0.01), cq.Vector(0, 0, 1)))
-    q = q.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(tools)))
+    q = q.cut(_fused(tools))
     return cq.Workplane("XY").add(q.val().Solids()[0])
 
 
