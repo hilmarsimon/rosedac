@@ -136,7 +136,7 @@ dispTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const INPUTS = ['HDMI I²S', 'Network', 'USB', 'Coaxial 1', 'Coaxial 2'];
 const RATES = { 'HDMI I²S': '192 kHz', 'Network': '96 kHz', 'USB': '96 kHz', 'Coaxial 1': '44.1 kHz', 'Coaxial 2': '48 kHz' };
 const FILTERS = ['Sharp', 'Slow', 'Short Sharp', 'Short Slow', 'Super Slow'];
-const state = { on: true, vol: 36, input: 2, filter: 0, fade: 1, knobAngle: 0, knobTarget: 0 };
+const state = { on: true, vol: 36, input: 2, filter: 0, fade: 1, knobAngle: 0, knobTarget: 0, explode: 0, explodeTarget: 0 };
 
 function drawDisplays(time) {
   const g = dctx, s = PX;
@@ -251,6 +251,14 @@ function mesh(geo, mat, cast = true, recv = true) {
 const device = new THREE.Group();
 device.scale.setScalar(S);
 scene.add(device);
+// Baugruppen für die Explosionsansicht: Versatz in mm bei voller Explosion
+const EXPLODE = {
+  blende: [0, 0, 60], plexi: [0, 0, 105], btns: [0, 0, 135], knob: [0, 0, 165],
+  top: [0, 110, 0], bottom: [0, -55, 0], sideL: [-75, 0, 0], sideR: [75, 0, 0], rear: [0, 0, -95],
+};
+const EXPLODE_LIFT = 55;              // Gerät anheben, damit Boden und Füße über dem Studioboden bleiben
+const G = {};
+for (const k of Object.keys(EXPLODE)) { G[k] = new THREE.Group(); device.add(G[k]); }
 
 // ---------- Front-Blende (Alu, Lippe + Band, Fenster) ----------
 {
@@ -258,15 +266,15 @@ scene.add(device);
   outer.holes.push(rrectPath(PW, PH, FRAME_R));
   // Blende: volle Tiefe Band (10 mm), Fenster durch
   const g = planarUV(extrude(outer, BAND, 0.45), 0, 1);
-  const m = mesh(g, matAluFront); m.position.z = -BAND; device.add(m);
+  const m = mesh(g, matAluFront); m.position.z = -BAND; G.blende.add(m);
   // Rückwärtiger Flansch/Seitenwände der Front bis DEPTH (sichtbar an den Enden)
   for (const sx of [-1, 1]) {
     const e = mesh(new THREE.BoxGeometry(END_W, H, DEPTH - BAND), matAluFront);
-    e.position.set(sx * (W / 2 - END_W / 2), 0, -BAND - (DEPTH - BAND) / 2); device.add(e);
+    e.position.set(sx * (W / 2 - END_W / 2), 0, -BAND - (DEPTH - BAND) / 2); G.blende.add(e);
   }
   // Schwarzer Falzgrund hinter dem Fenster (verhindert Durchsicht)
   const back = mesh(new THREE.PlaneGeometry(PW, PH), matBlack, false, false);
-  back.position.z = -LIP_T - PANEL_T - 0.05; device.add(back);
+  back.position.z = -LIP_T - PANEL_T - 0.05; G.plexi.add(back);
 }
 
 // ---------- Plexiglas-Front mit Displays ----------
@@ -285,7 +293,7 @@ const panelMat = new THREE.MeshPhysicalMaterial({
   const p = g.attributes.position, uv = g.attributes.uv;
   for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + PW / 2) / PW, (p.getY(i) + PH / 2) / PH);
   const m = mesh(g, panelMat, false, true);
-  m.position.z = -LIP_T - PANEL_T; device.add(m);
+  m.position.z = -LIP_T - PANEL_T; G.plexi.add(m);
 }
 
 // ---------- Taster (2 x 5) + Einschalttaster ----------
@@ -301,7 +309,7 @@ const buttons = [];
     const t = mesh(capTop, capMat); t.position.z = 0.125; g.add(t);
     g.position.set(BTN_X0 + i * BTN_PITCH, y, -0.2);
     g.userData = { kind: 'btn', id: id++, rest: -0.2 };
-    device.add(g); buttons.push(g);
+    G.btns.add(g); buttons.push(g);
   }
   // Einschaltkappe mit Symbol
   const ic = document.createElement('canvas'); ic.width = ic.height = 256;
@@ -317,7 +325,7 @@ const buttons = [];
   const body = new THREE.Mesh(pg, [pm, pfront, pm]); body.castShadow = true; body.position.z = -3; g.add(body);
   g.position.set(PWR_X, PWR_Y, 0.4);
   g.userData = { kind: 'pwr', rest: 0.4 };
-  device.add(g); buttons.push(g);
+  G.btns.add(g); buttons.push(g);
 }
 
 // ---------- Drehknopf (Becher Alu schwarz, PMMA-Lichtleiter, Konuseinsatz) ----------
@@ -352,11 +360,11 @@ const ringMat = new THREE.MeshStandardMaterial({ color: 0x6a6a6a, emissive: 0xff
   gr.addColorStop(0, 'rgba(255,240,220,0.07)'); gr.addColorStop(0.25, 'rgba(255,240,220,0.02)'); gr.addColorStop(1, 'rgba(255,240,220,0)');
   hx.fillStyle = gr; hx.fillRect(0, 0, 256, 256);
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(hc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-  halo.position.set(KNOB_X, 0, 0.05); device.add(halo);
+  halo.position.set(KNOB_X, 0, 0.05); G.knob.add(halo);
   knob.userData.halo = halo;
 }
 knob.position.set(KNOB_X, 0, 0);
-device.add(knob);
+G.knob.add(knob);
 
 // ---------- Seitenteile: C-Profil, außen 10 Rippen ----------
 {
@@ -382,7 +390,7 @@ device.add(knob);
     P.forEach(([u, y], i) => (i ? s.lineTo(X(u), y) : s.moveTo(X(u), y)));
     const g = new THREE.ExtrudeGeometry(s, { depth: L, bevelEnabled: false, curveSegments: 4 });
     planarUV(g, 2, 1, 1 / 300);
-    const m = mesh(g, matAluSide); m.position.z = -DEV_D; device.add(m);
+    const m = mesh(g, matAluSide); m.position.z = -DEV_D; (sx < 0 ? G.sideL : G.sideR).add(m);
   }
 }
 
@@ -391,28 +399,28 @@ device.add(knob);
   const zF = -BAND - 0.3, zR = -DEV_D;
   const g = new RoundedBoxGeometry(W - 0.2, COVER_T, zF - zR, 2, 0.6);
   planarUV(g, 0, 2, 1 / 430);
-  const top = mesh(g, matAluTop); top.position.set(0, H / 2 - COVER_T / 2, (zF + zR) / 2); device.add(top);
+  const top = mesh(g, matAluTop); top.position.set(0, H / 2 - COVER_T / 2, (zF + zR) / 2); G.top.add(top);
   // Ziernut wie make_deco_groove() in cad/frontplatte.py: vorn quer direkt an der Fuge zum Frontteil,
   // seitlich gerade bis hinten offen (läuft aus); Seitenlinie = Nut + Fuge breit
   const DECO_W = 0.6, JOINT = 0.3;
   const xo = W / 2 - END_W - JOINT, xi = xo - DECO_W;
   const grooveMat = new THREE.MeshStandardMaterial({ color: 0x202124, metalness: 0.8, roughness: 0.7 });
   const gy = H / 2 + 0.01;
-  const add = (w, d, x, z) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, d), grooveMat); q.rotation.x = -Math.PI / 2; q.position.set(x, gy, z); device.add(q); };
+  const add = (w, d, x, z) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, d), grooveMat); q.rotation.x = -Math.PI / 2; q.position.set(x, gy, z); G.top.add(q); };
   add(2 * xo, DECO_W, 0, zF - DECO_W / 2);                                  // Stirnlinie an der Front
   for (const sx of [-1, 1]) add(DECO_W + JOINT, zF - zR, sx * (xi + (DECO_W + JOINT) / 2), (zF + zR) / 2); // Seitenlinien bis hinten
   // Nutauslauf an der Deckel-Hinterkante (offen)
   for (const sx of [-1, 1]) {
     const q = new THREE.Mesh(new THREE.PlaneGeometry(DECO_W + JOINT, 0.15), grooveMat);
-    q.rotation.y = Math.PI; q.position.set(sx * (xi + (DECO_W + JOINT) / 2), H / 2 - 0.075, zR - 0.01); device.add(q);
+    q.rotation.y = Math.PI; q.position.set(sx * (xi + (DECO_W + JOINT) / 2), H / 2 - 0.075, zR - 0.01); G.top.add(q);
   }
   const bot = mesh(new THREE.BoxGeometry(W - 0.2, BOT_T, DEV_D - BAND), matDarkAlu);
-  bot.position.set(0, -H / 2 + BOT_T / 2, -BAND - (DEV_D - BAND) / 2); device.add(bot);
+  bot.position.set(0, -H / 2 + BOT_T / 2, -BAND - (DEV_D - BAND) / 2); G.bottom.add(bot);
   // Füße
   const fg = new THREE.CylinderGeometry(15, 16, FOOT_H, 64);
   for (const fx of [-170, 170]) for (const fz of [-45, -290]) {
-    const f = mesh(fg, matDarkAlu); f.position.set(fx, -H / 2 - FOOT_H / 2, fz); device.add(f);
-    const pad = mesh(new THREE.CylinderGeometry(12, 12, 0.8, 48), matRubber); pad.position.set(fx, -H / 2 - FOOT_H - 0.3, fz); device.add(pad);
+    const f = mesh(fg, matDarkAlu); f.position.set(fx, -H / 2 - FOOT_H / 2, fz); G.bottom.add(f);
+    const pad = mesh(new THREE.CylinderGeometry(12, 12, 0.8, 48), matRubber); pad.position.set(fx, -H / 2 - FOOT_H - 0.3, fz); G.bottom.add(pad);
   }
 }
 
@@ -460,19 +468,19 @@ device.add(knob);
   // UV: Rückansicht (gespiegeltes x)
   const p = g.attributes.position, uv = g.attributes.uv;
   for (let i = 0; i < p.count; i++) uv.setXY(i, (-p.getX(i) + RW / 2) / RW, (p.getY(i) - yc + RH / 2) / RH);
-  const plate = mesh(g, rearMat); plate.position.z = zR - RT; device.add(plate);
+  const plate = mesh(g, rearMat); plate.position.z = zR - RT; G.rear.add(plate);
   // Innenraum dunkel
-  const inner = mesh(new THREE.PlaneGeometry(RW, RH), matBlack, false, false); inner.position.set(0, yc, zR + 30); inner.rotation.y = Math.PI; device.add(inner);
+  const inner = mesh(new THREE.PlaneGeometry(RW, RH), matBlack, false, false); inner.position.set(0, yc, zR + 30); inner.rotation.y = Math.PI; G.rear.add(inner);
 
   const zf = zR - RT; // Außenfläche Rückwand
-  const cyl = (r, l, mat, x, y, z, seg = 48) => { const c = new THREE.CylinderGeometry(r, r, l, seg); c.rotateX(Math.PI / 2); const m = mesh(c, mat); m.position.set(x, y, z - l / 2); device.add(m); return m; };
-  const box = (w, h, d, mat, x, y, z) => { const m = mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(0.5, w / 4, h / 4)), mat); m.position.set(x, y, z - d / 2); device.add(m); return m; };
+  const cyl = (r, l, mat, x, y, z, seg = 48) => { const c = new THREE.CylinderGeometry(r, r, l, seg); c.rotateX(Math.PI / 2); const m = mesh(c, mat); m.position.set(x, y, z - l / 2); G.rear.add(m); return m; };
+  const box = (w, h, d, mat, x, y, z) => { const m = mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(0.5, w / 4, h / 4)), mat); m.position.set(x, y, z - d / 2); G.rear.add(m); return m; };
   for (const [, , type, v, y] of jacks) {
     const x = X(v);
     switch (type) {
       case 'xlrm': case 'xlrf': {
         const fl = new THREE.Shape(); fl.absarc(0, 0, 13, 0, Math.PI * 2); fl.holes.push(circlePath(0, 0, 9.5));
-        const fm = mesh(extrude(fl, 1.2, 0.3), matChrome); fm.position.set(x, y, zf - 1.2); device.add(fm);
+        const fm = mesh(extrude(fl, 1.2, 0.3), matChrome); fm.position.set(x, y, zf - 1.2); G.rear.add(fm);
         cyl(9.5, 0.6, matPlastic, x, y, zf - 6);
         for (const a of [Math.PI / 2, Math.PI / 2 + 2.3, Math.PI / 2 - 2.3]) cyl(type === 'xlrm' ? 0.8 : 1.1, type === 'xlrm' ? 5 : 0.3, type === 'xlrm' ? matGold : matBlack, x + Math.cos(a) * 4, y + Math.sin(a) * 4, zf - 1);
         for (const d of [[-9.5, 12], [9.5, -12]]) cyl(1.3, 0.8, matChrome, x + d[0], y + d[1], zf);
@@ -582,12 +590,13 @@ renderer.domElement.addEventListener('wheel', (e) => {
   if (pick(e) === knob) { e.preventDefault(); e.stopImmediatePropagation(); if (state.on) setVol(state.vol + (e.deltaY < 0 ? 1 : -1)); }
 }, { capture: true, passive: false });
 addEventListener('keydown', (e) => {
-  if (!state.on && e.key !== 'p') return;
+  if (!state.on && e.key !== 'p' && e.key !== 'e') return;
   if (e.key === 'ArrowUp') setVol(state.vol + 1);
   if (e.key === 'ArrowDown') setVol(state.vol - 1);
   if (e.key === 'ArrowRight') state.filter = (state.filter + 1) % 5;
   if (e.key === 'ArrowLeft') state.input = (state.input + 1) % 5;
   if (e.key === 'p') state.on = !state.on;
+  if (e.key === 'e') setExplode(state.explodeTarget > 0.5 ? 0 : 1);
 });
 
 // Kamerafahrten
@@ -607,6 +616,10 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
 const autoBtn = document.getElementById('auto');
 autoBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; autoBtn.classList.toggle('on', controls.autoRotate); });
 controls.autoRotateSpeed = 0.6;
+const explodeBtn = document.getElementById('explode'), explodeSlider = document.getElementById('explodeAmt');
+function setExplode(v) { state.explodeTarget = v; explodeBtn.classList.toggle('on', v > 0.5); }
+explodeBtn.addEventListener('click', () => setExplode(state.explodeTarget > 0.5 ? 0 : 1));
+explodeSlider.addEventListener('input', () => { state.explodeTarget = state.explode = +explodeSlider.value - 1e-3; setExplode(+explodeSlider.value); });
 document.getElementById('pwr').addEventListener('click', () => (state.on = !state.on));
 
 addEventListener('resize', () => {
@@ -625,6 +638,13 @@ renderer.setAnimationLoop(() => {
   state.fade += ((state.on ? 1 : 0) - state.fade) * Math.min(1, dt * 5);
   state.knobAngle += (state.knobTarget - state.knobAngle) * Math.min(1, dt * 12);
   knob.rotation.z = state.knobAngle;
+  if (Math.abs(state.explodeTarget - state.explode) > 1e-4) {
+    state.explode += (state.explodeTarget - state.explode) * Math.min(1, dt * 3.5);
+    const e = state.explode;
+    for (const [k, [x, y, z]] of Object.entries(EXPLODE)) G[k].position.set(x * e, y * e, z * e);
+    device.position.y = mm(EXPLODE_LIFT) * e;
+    explodeSlider.value = e;
+  }
   ringMat.emissiveIntensity = 0.01 + 0.4 * state.fade;
   knob.userData.halo.material.opacity = state.fade;
   scene.userData.spill.material.opacity = state.fade;
