@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RD160 Nachbau – 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0d10;font:13px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#d8d9dc}
+canvas{display:block;cursor:grab}
+#ui{position:fixed;left:16px;top:14px;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+#ui h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.04em}
+#ui small{color:#8b8d93}
+.bar{display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}
+button{background:rgba(255,255,255,.07);color:#e4e5e8;border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer;backdrop-filter:blur(6px)}
+button:hover{background:rgba(255,255,255,.14)} button.on{background:rgba(255,255,255,.22)}
+#hud{position:fixed;right:16px;top:14px;font-variant-numeric:tabular-nums;color:#c9cbd0}
+#help{position:fixed;left:16px;bottom:12px;color:#7d8086;font-size:12px}
+#loading{position:fixed;inset:0;display:grid;place-items:center;color:#777}
+</style></head><body>
+<div id="loading">lädt …</div>
+<div id="ui"><div><h1>RD160 · DIY-Nachbau</h1><small>430 × 82 × 327 mm · Maße aus cad/frontplatte.py</small></div>
+<div class="bar"><button data-view="iso">Iso</button><button data-view="front">Front</button><button data-view="knob">Knopf</button><button data-view="top">Oben</button><button data-view="rear">Rückseite</button><button id="auto">Drehen</button><button id="pwr">Ein/Aus</button></div>
+<div class="bar"><button data-finish="natur">Natur</button><button data-finish="schwarz">Schwarz</button></div></div>
+<div id="hud"></div>
+<div id="help">Ziehen: drehen · Rechts-Ziehen: verschieben · Mausrad am Knopf: Lautstärke · Taster oben: Eingang, unten: Filter · ↑↓ ← → · P = Standby</div>
+<script>/*BUNDLE*/</script>
+</body></html>

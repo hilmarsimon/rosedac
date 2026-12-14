@@ -1,0 +1,7 @@
+{
+  "name": "rd160-3d",
+  "private": true,
+  "description": "RD160-Nachbau – 3D-Ansicht (Three.js), gebündelt in eine HTML-Datei",
+  "scripts": { "build": "sh build.sh" },
+  "devDependencies": { "three": "0.187.0", "esbuild": "0.28.2" }
+}

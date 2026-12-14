@@ -12,6 +12,7 @@ Schwerpunkt bisher: Front, Drehknopf, Gehäuse, Bedienlogik, Hardware-Architektu
 | `cad/out/*/testfront/` | Testfront 1:1 (einteilig CNC/Druck, zweiteilig Druck), Knopfteile, Plexiglas-DXF |
 | `test/` | Testaufbau Displays/Plexiglas/Drehknopf: Pi-UI (`pi/`), RP2040-Firmware (`pico/`), Anleitung + Prüfprotokoll |
 | `doc/` | Entscheidungen, offene Punkte, Bezugsquellen |
+| `3d/` | `RD160_3D.html`: 3D-Ansicht im Browser (Three.js, matt gebürstet Natur/Schwarz, Displays, Buchsen); Quelle + `build.sh` in `3d/src/` |
 
 ## Bauen
 
