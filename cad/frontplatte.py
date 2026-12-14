@@ -177,8 +177,8 @@ def _groove_tool():
                        .translate((0, 0, FL_Z0 - 1)))
 
 
-def _front_body(front_pocket=False):
-    """Front als Vollkörper (alte einteilige Geometrie) – Basis für Träger (Schnitt) und Testfront."""
+def _front_body():
+    """Front als Vollkörper (alte einteilige Geometrie) – Basis für den Träger (Schnitt)."""
     p = cq.Workplane("XY").box(W, H, T, centered=(True, True, False))
     p = p.faces(">Z").edges().chamfer(EDGE_CHAMFER)
 
@@ -236,10 +236,6 @@ def _front_body(front_pocket=False):
                                                                    cq.Vector(0, -sy, 0))))
             p = p.cut(cq.Workplane("XY").add(cq.Solid.makeCone(3.3, 1.5, 1.8, cq.Vector(xs, yf + sy * 0.01, TAB_SCREW_Z),
                                                                cq.Vector(0, -sy, 0))))
-
-    if front_pocket:                           # nur Testfront: Platte von vorn in Fenstergröße, zurückgesetzt wie hinter der Lippe
-        p = p.cut(cq.Workplane("XY").workplane(offset=CARRIER_T)
-                  .placeSketch(rrect(POCKET_W, POCKET_H, FRAME_R)).extrude(T - CARRIER_T + 1))
 
     # Displaytasche von hinten, durch den Träger bis an die Platte, mit Eckfreistichen
     cut = cq.Workplane("XY").center(DISP_X, 0).rect(PNL_W, PNL_H).extrude(PNL_DEPTH)
@@ -358,11 +354,6 @@ def make_carrier():
 def make_frame():
     """Blende + Träger als Compound (Darstellung, Kollisionsprüfung)."""
     return cq.Workplane("XY").add(cq.Compound.makeCompound([make_bezel().val(), make_carrier().val()]))
-
-
-def make_front_onepiece():
-    """Testfront: einteilig, Platte von vorn in Fenstergröße, 1,5 zurückgesetzt."""
-    return _front_body(front_pocket=True)
 
 
 def make_panel():

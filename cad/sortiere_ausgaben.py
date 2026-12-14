@@ -1,6 +1,6 @@
 """Sortiert die erzeugten Dateien in cad/out/ nach Typ in Unterordner:
-cad/ (STEP, STL)  dxf/  pdf/  bilder/ (PNG, SVG)  daten/ (CSV).  Unterordner wie testfront/ bleiben erhalten
-(z. B. out/testfront/X.stl -> out/cad/testfront/X.stl). Wird am Ende von build_all.sh aufgerufen."""
+cad/ (STEP, STL)  dxf/  pdf/  bilder/ (PNG, SVG)  daten/ (CSV).  Unterordner wie testteile/ bleiben erhalten
+(z. B. out/testteile/X.stl -> out/cad/testteile/X.stl). Wird am Ende von build_all.sh aufgerufen."""
 import os, shutil
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
