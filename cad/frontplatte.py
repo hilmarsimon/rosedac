@@ -87,7 +87,7 @@ RAB_X, RAB_Y = PANEL_W / 2 + PANEL_GAP, PANEL_H / 2 + PANEL_GAP   # Falz/Durchga
 RAB_R = PANEL_R + PANEL_GAP
 BZ_CLR = 0.1                          # Spiel Träger <-> Blende
 BZ_SCREW_X = (-208.0, -172.0, -146.0, 146.0, 172.0, 208.0)       # M2,5 Senk von unten (Unterseite), außerhalb der Displaytasche
-BZ_SCREW_Z = (T - BAND + CARRIER_T - SEAT_GAP) / 2                 # Mitte Band-Rückseite .. Trägerfront
+BZ_SCREW_Z = (T - BAND + CARRIER_T - SEAT_GAP) / 2 + 0.5           # Mitte Band-Rückseite .. Trägerfront, +0,5: Kopf frei von der Bodenblechkante
 
 # ---------------- Display ----------------
 # 2x Waveshare 5,5" HDMI AMOLED, Maße aus Zeichnung + STEP (doc/datenblaetter). Modul-Koordinaten: Ursprung Glasmitte,
@@ -347,6 +347,11 @@ def make_carrier():
         c = c.cut(blk)
     for x in BZ_SCREW_X:
         c = c.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(1.03, 6.0, cq.Vector(x, -RAB_Y, BZ_SCREW_Z), cq.Vector(0, 1, 0))))
+    # Steg zwischen Displaytasche und Blende (nur RAB_Y - BZ_CLR - PNL_H/2 = 0,72 dick) entfernen: Tasche oben/unten bis zur
+    # Blende offen, Display liegt dort an der Blende (Spalt ca. 1,1), Lage über die 3 Flanschschrauben
+    for sy in (1, -1):
+        c = c.cut(cq.Workplane("XY").box(PNL_W, RAB_Y - PNL_H / 2 + 1, CARRIER_T + 1 - zb, centered=(True, False, False))
+                  .translate((DISP_X, PNL_H / 2 if sy > 0 else -RAB_Y - 1, zb)))
     return cq.Workplane("XY").add(c.val().Solids()[0])
 
 
@@ -441,10 +446,11 @@ PCB_Z = -4.0                                     # Vorderseite Knopfplatine (Abs
 
 
 def make_foam():
-    """Schaumstoffstreifen oben auf der Auflage hinter dem Band (eingebaut 1,5 mm)."""
+    """Schaumstoffstreifen oben auf der Auflage hinter dem Band (eingebaut 1,5 mm), nur auf dem durchgehend gestützten Teil."""
     zb = T - BAND
     L = 2 * (W / 2 - END_W - SEAT_R) - 1.0
-    return (cq.Workplane("XY").box(L, FOAM_C, zb - 0.5 - FL_Z0 - 0.1, centered=(True, True, False))
+    z1 = min(zb, 0.0) - 0.5                    # Auflage über der Displaytasche (z ≥ 0) offen -> Streifen nur bis davor
+    return (cq.Workplane("XY").box(L, FOAM_C, z1 - FL_Z0 - 0.1, centered=(True, True, False))
             .translate((0, H / 2 - SEAT_D + FOAM_C / 2, FL_Z0 + 0.1)))
 
 
@@ -586,12 +592,6 @@ def _csk_holes(p, pts_xz, y_face, sy):
         p = p.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(1.7, 10, cq.Vector(x, y_face + sy * 0.1, z), cq.Vector(0, -sy, 0))))
         p = p.cut(cq.Workplane("XY").add(cq.Solid.makeCone(3.3, 1.5, 1.8, cq.Vector(x, y_face + sy * 0.01, z), cq.Vector(0, -sy, 0))))
     return p
-
-
-def cover_outline():
-    """Deckel-Draufsicht (X, Z) ohne Feder: vorn zwischen den Seitenwänden der Front, dahinter volle Breite."""
-    zf, z1, wf = T - BAND - 0.3, FL_Z0 - 0.3, W / 2 - END_W - 0.5
-    return [(-wf, zf), (wf, zf), (wf, z1), (W / 2, z1), (W / 2, Z_REAR), (-W / 2, Z_REAR), (-W / 2, z1), (-wf, z1)]
 
 
 def deco_rect():
@@ -903,7 +903,8 @@ def make_power_cap():
 
 # ---------------- Knopfplatine (Encoder + LED-Ring + Einschalttaster) ----------------
 PCB_T = 1.6
-PCB_OUTLINE = [(-34, -29.0), (34, -29.0), (34, 29.0), (-34, 29.0)]   # relativ zur Knopfachse; zwischen den Flanschen (Innenkante y ±30)
+PCB_OUTLINE = [(-34, -29.0), (34, -29.0), (34, 29.0), (-29, 29.0), (-29, 26.0), (-34, 26.0)]   # relativ zur Knopfachse; zwischen den
+                                      # Flanschen (Innenkante y ±30); Ecke oben links frei für Kopf + Schlüssel der Displayschraube (x 132,45 / y 31,13)
 LED_L, LED_W, LED_H = 3.5, 2.8, 1.9               # PLCC-2 3528, weiß, Top-View
 SOIC_L, SOIC_W, SOIC_H = 4.9, 3.9, 1.5            # AS5600
 
