@@ -27,7 +27,7 @@ Alles hier wird später im Gerät weiterverwendet.
 
 **Testfront einteilig (empfohlen):** `Testfront_einteilig_CNC.step` (430 × 82) bei JLCCNC aus **POM schwarz** fräsen lassen,
 M3-Gewinde direkt in POM (Gewinde in der Bestellung angeben). Alternativ `Testfront_einteilig_Druck.stl/.step` (Ø4 für Einschmelzmuttern)
-bei einem Druckdienst mit Bauraum ≥ 440 mm (SLA-Harz schwarz). Zweiteilige Druckversion nur für eigene Drucker < 440 mm.
+bei einem Druckdienst mit Bauraum ≥ 440 mm: FDM (z. B. JLC3DP) in ASA oder PETG schwarz, Front aufs Bett, oder SLA-Harz schwarz. Zweiteilige Druckversion nur für eigene Drucker < 440 mm.
 
 | Datei | Material | Ausrichtung |
 |---|---|---|

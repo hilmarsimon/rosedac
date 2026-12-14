@@ -67,7 +67,10 @@ def panel_half(sx):
 
 
 if __name__ == "__main__":
-    parts = {"Testfront_links": half(-1), "Testfront_rechts": half(1),
+    one = f.make_front_onepiece().intersect(cq.Workplane("XY").box(W + 2, H + 2, T - f.FL_Z0, centered=(True, True, False))
+                                            .translate((0, 0, f.FL_Z0)))   # M3-Kernlöcher für Gewinde direkt (POM)
+    parts = {"Testfront_einteilig_Druck": plate(), "Testfront_einteilig_CNC": one,
+             "Testfront_links": half(-1), "Testfront_rechts": half(1),
              "Sensorhalter_Knopf": sensor_holder(),
              "Knopf_Becher": f.make_knob_shell(), "Knopf_Lichtleiter": f.make_light_tube(),
              "Knopf_Konus": f.make_cone_insert(), "Knopf_Haltescheibe": f.make_washer(),
