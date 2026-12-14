@@ -390,12 +390,20 @@ device.add(knob);
   const g = new RoundedBoxGeometry(W - 0.2, COVER_T, zF - zR, 2, 0.6);
   planarUV(g, 0, 2, 1 / 430);
   const top = mesh(g, matAluTop); top.position.set(0, H / 2 - COVER_T / 2, (zF + zR) / 2); device.add(top);
-  // Ziernut: umlaufend 0,6 breit, 5 mm vom Rand
-  const grooveMat = new THREE.MeshStandardMaterial({ color: 0x2b2c2f, metalness: 1, roughness: 0.5 });
-  const inset = 6, gw = 0.6, gy = H / 2 + 0.01, len = zF - zR - 2 * inset;
+  // Ziernut wie make_deco_groove() in cad/frontplatte.py: vorn quer direkt an der Fuge zum Frontteil,
+  // seitlich gerade bis hinten offen (läuft aus); Seitenlinie = Nut + Fuge breit
+  const DECO_W = 0.6, JOINT = 0.3;
+  const xo = W / 2 - END_W - JOINT, xi = xo - DECO_W;
+  const grooveMat = new THREE.MeshStandardMaterial({ color: 0x202124, metalness: 0.8, roughness: 0.7 });
+  const gy = H / 2 + 0.01;
   const add = (w, d, x, z) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, d), grooveMat); q.rotation.x = -Math.PI / 2; q.position.set(x, gy, z); device.add(q); };
-  add(W - 2 * inset, gw, 0, zF - inset); add(W - 2 * inset, gw, 0, zR + inset);
-  add(gw, len, -W / 2 + inset, (zF + zR) / 2); add(gw, len, W / 2 - inset, (zF + zR) / 2);
+  add(2 * xo, DECO_W, 0, zF - DECO_W / 2);                                  // Stirnlinie an der Front
+  for (const sx of [-1, 1]) add(DECO_W + JOINT, zF - zR, sx * (xi + (DECO_W + JOINT) / 2), (zF + zR) / 2); // Seitenlinien bis hinten
+  // Nutauslauf an der Deckel-Hinterkante (offen)
+  for (const sx of [-1, 1]) {
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(DECO_W + JOINT, 0.15), grooveMat);
+    q.rotation.y = Math.PI; q.position.set(sx * (xi + (DECO_W + JOINT) / 2), H / 2 - 0.075, zR - 0.01); device.add(q);
+  }
   const bot = mesh(new THREE.BoxGeometry(W - 0.2, BOT_T, DEV_D - BAND), matDarkAlu);
   bot.position.set(0, -H / 2 + BOT_T / 2, -BAND - (DEV_D - BAND) / 2); device.add(bot);
   // Füße
