@@ -16,6 +16,7 @@
 | Rahmen-Oberfläche | Glasperlstrahlen + Eloxal schwarz | Originaloptik |
 | Deckelhalterung vorn | Nut im Band (Scheibenfräser), einseitige Feder am Deckel, Schaumstoff darunter | keine sichtbaren Schrauben |
 | Seitenteile | C-Profil, Wand 5 mm, Wulst innen 9 × 10, 10 Rippen außen | Original-Detailfoto |
+| Seitenteil Gleichteil | links = rechts um 180° um die Hochachse gedreht: Bearbeitung symmetrisch zur Längsmitte (Laschentaschen, Rückwandblock, Gewinde an beiden Enden, je Ende ungenutzt), vordere Bodenschraube auf 16 mm Spiegelmaß zur hinteren (z −21,5 statt −25,5); eine Datei `RD160_Seitenteil.step`, 2× bestellen | Preis JLCCNC: 2 gleiche Teile 166 € statt 2× 95 € |
 | Deckel | ebene 5-mm-Platte über die Seitenteile, Ziernut 0,6 × 0,15 vorn am Stoß, seitlich nach hinten auslaufend | Originalfotos |
 | Boden | Blech 1 mm, ISO 7380 M3 in die untere Wulst | |
 | Steuerung | RP2040 als Master, Pi 5 nur Renderer + Displays (UART/JSON) | Bedienung unabhängig vom Pi-Boot |
