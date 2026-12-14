@@ -9,8 +9,8 @@ Alles hier wird später im Gerät weiterverwendet.
 |---|---|---|
 | Raspberry Pi 5 (4 GB reicht) + offizielles 27-W-Netzteil + microSD 32 GB | 1 | Pi OS Lite 64 bit |
 | Waveshare 5,5" HDMI AMOLED 1080×1920 | 2 | je Micro-HDMI-auf-HDMI (im Gerät Winkelstecker) + USB-Kabel zur Versorgung (Pi-USB) |
-| PLEXIGLAS LED Black & White 9H04 SC (matt), 3 mm | 1 Muster ≥ 210 × 160 | ergibt 2 Testhälften (DXF) |
-| PLEXIGLAS LED Black & White 7H25 GT (glänzend), 3 mm | 1 Muster ≥ 210 × 160 | Vergleich |
+| PLEXIGLAS LED Black & White 9H04 SC (matt), 3 mm | 1 Zuschnitt 424,4 × 76,4 | ganze Platte `RD160_Front_Plexiglas.dxf` lasern (Muster ≥ 425 × 77) |
+| PLEXIGLAS LED Black & White 7H25 GT (glänzend), 3 mm | 1 Zuschnitt 424,4 × 76,4 | Vergleich, gleiche DXF |
 | Raspberry Pi Pico (RP2040) | 1 | MicroPython |
 | AS5600-Breakout (≈ 23 × 23 mm) + Diametralmagnet 6 × 2,5 mm | 1 | Magnet liegt meist bei |
 | Rillenkugellager 6805-2RS (25 × 37 × 7) | 1 | |
@@ -18,36 +18,32 @@ Alles hier wird später im Gerät weiterverwendet.
 | 3-mm-LED weiß, diffus | 12 | + 12× 200 Ω |
 | AO3400A (SOT-23 auf Adapter) oder 2N7000 | 1 | LED-Treiber, 100 Ω Gate, 100 kΩ Pull-down |
 | Taster 6 × 6 (z. B. Omron B3F-1000) | 11 | 10 Bedientaster + Einschalttaster |
-| Einschmelzmuttern M3 (Ruthex M3 × 5,7) | 16 | |
-| Schrauben M3 × 8 / M3 × 12, Passstifte Ø3 × 15 | je 10 / 2 | |
+| Poron-Streifen 0,5 mm | ca. 1 m | zwischen Platte und Träger |
+| Schrauben M3 × 12 / M2,5 × 6 Senkkopf | 4 / 6 | Sensorhalter / Blende ↔ Träger |
 | ISO 10642 M2,5×8 + Silikonscheibe 0,5 | 6 | Displays durch die Flansche in ihre Bolzen |
 | Dämpfungsfett (Nyogel 767A oder ähnlich) | wenig | Drehgefühl |
 
-## 2. Druckteile (STL + STEP in `cad/out/cad/testfront/`, DXF in `cad/out/dxf/testfront/`; erzeugt von `cad/testfront.py`)
+## 2. Teile
 
-**Testfront einteilig (empfohlen):** `Testfront_einteilig_CNC.step` (430 × 82) bei JLCCNC aus **POM schwarz** fräsen lassen,
-M3-Gewinde direkt in POM (Gewinde in der Bestellung angeben). Alternativ `Testfront_einteilig_Druck.stl/.step` (Ø4 für Einschmelzmuttern)
-bei einem Druckdienst mit Bauraum ≥ 440 mm: FDM (z. B. JLC3DP) in ASA oder PETG schwarz, Front aufs Bett, oder SLA-Harz schwarz. Zweiteilige Druckversion nur für eigene Drucker < 440 mm.
+Der Testaufbau nutzt die **echten Frontteile** `RD160_Front_Blende.step` + `RD160_Front_Traeger.step` (JLCCNC, Alu) – günstiger als eine
+eigene Testfront, Rand wie am Gerät. Druckteile (STL + STEP in `cad/out/cad/testteile/`, erzeugt von `cad/testteile.py`):
 
 | Datei | Material | Ausrichtung |
 |---|---|---|
-| Testfront_links / Testfront_rechts (je 215 × 82) | PETG schwarz, 0,2 mm, 4 Wände | Front aufs Bett, Stützen in der Fenstertasche |
 | Sensorhalter_Knopf | PETG | flache Seite aufs Bett |
 | Knopf_Becher, Knopf_Konus, Knopf_Haltescheibe | PLA/PETG (Alu später CNC) | Öffnung nach oben |
 | Knopf_Lichtleiter | klares Harz (SLA) oder klares PETG | stehend |
 | Tasterkappe (10×), Einschaltkappe | PETG/Harz | Kopf nach oben |
 
-Plexiglas: `Plexiglas_Testhaelfte_links/rechts.dxf` (je 210,0 × 79,4 mm, mit Tasterbohrungen bzw. Knopfausschnitt) lasern lassen.
-Lagersitz Ø37 nach dem Druck mit Schleifpapier auf Presssitz bringen.
+Plexiglas: `cad/out/dxf/RD160_Front_Plexiglas.dxf` (424,4 × 76,4, mit Taster-, Knopf- und Einschaltbohrung) je Muster einmal lasern lassen.
 
 ## 3. Montage
 
-1. Einschmelzmuttern in alle Ø4-Bohrungen der Rückseite setzen.
-2. Hälften mit Passstiften Ø3 und etwas Sekundenkleber verbinden; Front plan auf eine Glasplatte drücken.
-3. Plexiglashälften in die Fronttasche legen (vorerst nur mit 2 Streifen Kapton-Band halten – Muster tauschbar).
-4. Displays von hinten in die Displaytaschen, Glas Richtung Front, HDMI-/USB-Buchse unten; je 3× M2,5×8 von hinten durch die Flansche in die Bolzen (Silikonscheibe dazwischen). **Abstand Glasfront–Bolzenende messen** (STEP: 8,7; Tasche 9,0).
-5. Knopf: O-Ring in die Nut, Lager einpressen, Becher mit Lichtleiter und Konus einsetzen, Magnet in die Nabe kleben (Klebstoff, Polung egal), Haltescheibe mit 3× M2,5 von hinten.
-6. Sensorhalter: AS5600-Breakout (Chip nach vorn) in die Tasche, 12 LEDs von hinten in den Lichtkreis, Einschalttaster einsetzen; mit 4× M3 × 12 an den Träger. Abstand Chip–Magnet ≈ 2,5 mm.
+1. Platte von hinten in die Blende legen (unter die Lippe), Poron-Streifen auf die Trägerfront, Träger von hinten einsetzen,
+   6× M2,5 Senkkopf von unten. Zum Mustertausch nur diese 6 Schrauben lösen.
+2. Displays von hinten in die Displaytaschen, Glas Richtung Front, HDMI-/USB-Buchse unten; je 3× M2,5×8 von hinten durch die Flansche in die Bolzen (Silikonscheibe dazwischen). **Abstand Glasfront–Bolzenende messen** (STEP: 8,7; Tasche 9,0).
+3. Knopf: O-Ring in die Nut, Lager in den Lagersitz des Trägers setzen (Ø37 H7), Becher mit Lichtleiter und Konus einsetzen, Magnet in die Nabe kleben (Klebstoff, Polung egal), Haltescheibe mit 3× M2,5 von hinten.
+4. Sensorhalter: AS5600-Breakout (Chip nach vorn) in die Tasche, 12 LEDs von hinten in den Lichtkreis, Einschalttaster einsetzen; mit 4× M3 × 12 in die Gewinde des Trägers. Abstand Chip–Magnet ≈ 2,5 mm.
 
 ## 4. Verdrahtung Pico
 

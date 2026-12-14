@@ -9,7 +9,7 @@ Schwerpunkt bisher: Front, Drehknopf, Gehäuse, Bedienlogik, Hardware-Architektu
 |---|---|
 | `cad/` | Parametrische CAD-Skripte (CadQuery/Python), Zeichnungen, Ansichten, Platzpläne |
 | `cad/out/` | Erzeugte Dateien, nach Typ sortiert: `cad/` (STEP, STL), `dxf/`, `pdf/`, `bilder/` (PNG), `daten/` (CSV) |
-| `cad/out/*/testfront/` | Testfront 1:1 (einteilig CNC/Druck, zweiteilig Druck), Knopfteile, Plexiglas-DXF |
+| `cad/out/cad/testteile/` | Druckteile für den Testaufbau: Sensorhalter (Ersatz Knopfplatine), Knopfteile, Kappen |
 | `test/` | Testaufbau Displays/Plexiglas/Drehknopf: Pi-UI (`pi/`), RP2040-Firmware (`pico/`), Anleitung + Prüfprotokoll |
 | `doc/` | Entscheidungen, offene Punkte, Bezugsquellen |
 | `3d/` | `RD160_3D.html`: 3D-Ansicht im Browser (Three.js, matt gebürstet Natur/Schwarz, Displays, Buchsen); Quelle + `build.sh` in `3d/src/` |

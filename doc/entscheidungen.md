@@ -10,7 +10,7 @@
 | Blende ↔ Träger | 6× M2,5 Senkkopf von unten (Unterseite); oben hält der Ring über die Seitenwände, Deckelfeder drückt von unten an den Nutsteg der Blende | oben keine sichtbaren Schrauben möglich (Platte muss von hinten durch) |
 | Bodenblech | Rechteck 424,6 × 314,6 × 1, von unten in einen umlaufenden Absatz gelegt (Front 9 = Flanschrückseite bis Blendenband, Seitenwände 2,5, Rückwand 2 breit, 1 tief), Unterseite bündig; 10× ISO 7380 M3×6 (3 Frontflansch bei z −1,5, Blechrand 3,1; 4 Wulst; 3 Querleiste); Zeichnung `RD160_Boden_Zeichnung.pdf`, Bohrbild `RD160_Bodenplatte.dxf` | Front, Seiten und Rückwand bis zur Unterkante; Blech von vorn/seitlich/hinten unsichtbar |
 | Ziernut / Ecke Deckel–Front | Ziernut 0,6 × 0,15 vorn entlang dem Stoß, seitlich 0,9 breit bis hinten offen, Innenecke R0,2; Fuge 0,3; Blende-Innenecke R0,5 (Fräser Ø1) | nach Bildvergleich (je Variante 2) |
-| Testfront | bleibt einteilig, Platte von vorn in Fenstergröße 1,5 zurückgesetzt (Fuge dort sichtbar) | nur Optik-/Funktionstest |
+| Testfront | entfällt; Testaufbau mit den echten Teilen Blende + Träger (Alu) und ganzer Platte; gedruckt nur Sensorhalter, Knopfteile, Kappen (`cad/testteile.py`) | Testfront teurer als Blende + Träger; Rand wie am Gerät (keine sichtbare Fuge) |
 | Deckelnut/Feder | nur links und rechts der Displaytasche (zwei Abschnitte mit Fräserauslauf) | Displaytasche reicht bis y 37,7, Nut läge darin |
 | Front-Abdeckung | Plexiglas vollflächig, Musterplatten 9H04 SC und 7H25 GT im Test vergleichen | Dead-Front-Optik wie Original |
 | Rahmen-Oberfläche | Glasperlstrahlen + Eloxal schwarz | Originaloptik |
