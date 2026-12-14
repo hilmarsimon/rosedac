@@ -141,6 +141,7 @@ const state = { on: true, vol: 36, input: 2, filter: 0, fade: 1, knobAngle: 0, k
 function drawDisplays(time) {
   const g = dctx, s = PX;
   g.setTransform(1, 0, 0, 1, 0, 0);
+  g.filter = 'blur(1.2px)';
   g.fillStyle = '#000'; g.fillRect(0, 0, dispCanvas.width, dispCanvas.height);
   if (state.fade <= 0.001) { dispTex.needsUpdate = true; return; }
   g.globalAlpha = state.fade;
@@ -270,8 +271,9 @@ scene.add(device);
 
 // ---------- Plexiglas-Front mit Displays ----------
 const panelMat = new THREE.MeshPhysicalMaterial({
-  color: 0x020203, roughness: 0.12, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03,
-  emissive: 0xffffff, emissiveMap: dispTex, emissiveIntensity: 1.1, specularIntensity: 0.6, ior: 1.49, envMapIntensity: 0.6,
+  // Plexiglas matt (satiniert): breite, schwache Reflexe, kein Klarlack
+  color: 0x060607, roughness: 0.62, metalness: 0, clearcoat: 0,
+  emissive: 0xffffff, emissiveMap: dispTex, emissiveIntensity: 1.0, specularIntensity: 0.35, ior: 1.49, envMapIntensity: 0.5,
 });
 {
   const shape = rrectShape(PW - 0.02, PH - 0.02, FRAME_R);
