@@ -45,7 +45,9 @@ Die Punkte USB → I²S, UART und 5 V gelten für jedes fertige Modul am FifoPi 
 | Acko AKD39S (ES9039PRO, SE + XLR) | Platine ca. 35 × 22 cm + externes Schaltnetzteil → **passt nicht** |
 | Acko AKD432DM (ROHM BD34302) | in Entwicklung, nur USB → **entfällt** |
 | Ustars BD93 (2× AK4493SEQ) | I²S + MCLK-Eingang, XLR 4,2 V, günstiger; Klasse unter AK4499EX, keine UART-API gefunden (Steuerung selbst) – Rückfalloption |
-| Soekris dac1541/2541 (R-2R) | seriell steuerbar, sym. + SE; Preise nur von 2017, eher Komplettgerät → nicht verfolgt |
+| Soekris dac1541/2541 (R-2R) | Komplettgeräte → nicht verfolgt; **Board dam1021-12** dagegen aussichtsreich → `doc/soekris_klaerung.md` |
+| DDDAC1794 MK3 (NOS, 4× PCM1794) | nur I²S (U.FL vom FifoPi), sym. 2,4 Vrms; keine Lautstärke/Steuerung, 4 V + 9 V, 130 × 180 → **entfällt** (höchstens Test-DAC) |
+| Lampucera (Röhrenbausatz) | nur Cinch, nicht steuerbar → **entfällt** |
 | ES9038Q2M-HATs | zu einfach für den Anspruch |
 | Komplette Eigenentwicklung | zu riskant (Entscheidung H. Simon) |
 
