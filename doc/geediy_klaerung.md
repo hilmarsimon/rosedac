@@ -44,12 +44,17 @@ Die Seite wurde per Zusammenfassung gelesen, nicht wörtlich. Alle Zahlen vor de
 > 6. **Output level:** What is the balanced output voltage at 0 dBFS (at 50 % and 75 % gain)?
 > 7. **Power supply:** What current does each supply input draw (±15 V and the three 9 V AC / 12 V DC inputs)? Can the three auxiliary inputs share one transformer winding?
 > 8. **Mechanics:** Can you send a dimensioned drawing with the mounting hole positions and the maximum component height?
-> 9. **Channel layout:** Is one AK4499EXEQ used per channel in normal stereo operation? And what exactly does the "Mono" setting change?
+> 9. **Channel layout:** Is one AK4499EXEQ used per channel in normal stereo operation? And what exactly does the "Mono" setting change? Could you send a connection drawing for stereo and for mono operation?
+> 10. **Output load:** What is the minimum load impedance for the balanced outputs?
+> 11. **Start-up volume:** Which volume does the board use after power-on or a power failure? Can a fixed start-up volume be set?
+> 12. **±15 V input:** You state ±15 V as the maximum. What tolerance is allowed, and is a soft start or inrush limit needed?
 >
 > Thank you very much in advance.
 >
 > Best regards,
 > Hilmar Simon
+
+Fragen 10–12 und die Zeichnung in Frage 9 stammen aus `doc/dac_dokument_auswertung.md`.
 
 ## Antwort GeeDiy
 
