@@ -1,0 +1,56 @@
+# GeeDiy Dual AK4499EX – Klärung (Stand 12/2026)
+
+Quelle: externe Recherche (PDF „Recherche_DAC“, Lösung A) und die Produktseite
+[thanksbuyer](https://www.thanksbuyer.com/products/geediy-parallel-version-ak4499exeq-2-i-s-dsd-dac-decoder-board-ak4499ex-dual-finished-dual-inputs).
+Die Seite wurde per Zusammenfassung gelesen, nicht wörtlich. Alle Zahlen vor dem Kauf prüfen.
+
+## Händlerangaben
+
+| Punkt | Angabe |
+|---|---|
+| Bestückung | 2× AK4499EXEQ, 2× AK4191EQ, 4× OPA1612, 4× LT3042 (Referenz) |
+| Preis | USD 342,53 zzgl. Versand, SKU 97969 |
+| Eingänge | 2× I²S/DSD (Eingang 1 muss aktiv sein), PCM bis 768 kHz, DSD bis DSD1024 |
+| I²S-Pins | 1 DSDON/NC, 2 GND, 3 DATA/DSDL, 4 BCK, 5 MCLK, 6 LRCK/DSDR, 7 NC, 8 MUTE |
+| Takt | MCLK im Menü wählbar, SYNC-Taste (empfohlen: SYNC ON) |
+| Steuerung | MCU und Touchdisplay (Lautstärke, 6 Filter, Gain 50–80 %, MCLK, Mono …); K-Port: K1/K2 Lautstärke, K3 Filter (Taster gegen GND) |
+| Ausgang | nur symmetrisch, kein Cinch, Pegel nicht angegeben |
+| Versorgung | ±15 V DC (Analog) + 3× 9 V AC / 12 V DC |
+| Maße | 175 × 164 mm, 0,45 kg |
+| Messwerte | SNR 126–129 dB, THD −123…−126 dB (Händler, ohne Bedingungen) |
+
+## Bewertung gegen das Repo
+
+- **Pro:** gleiche Chips und Topologie wie der RD160 (ein AK4499EX je Kanal), etwa ein Drittel des Acko-Preises, lieferbar. Der MCLK-Pin am I²S-Eingang lässt den FifoPi als Taktgeber erwarten, das ist aber unbestätigt.
+- **Steuerung:** keine UART/I²C bekannt. Der RP2040 könnte nur K1–K3 nachbilden (relativ, ohne Rückmeldung). Mono, Gain und MCLK lassen sich nur am Touchdisplay einstellen, das Display müsste also verdeckt verbaut werden.
+- **Platz:** 175 × 164 statt Platzhalter 175 × 102, also etwa 62 mm mehr Tiefe. Platzplan ist noch nicht geprüft.
+- **Versorgung:** vier Eingänge statt ±15 V + 5 V (Acko).
+- **Offen:** Ausgangspegel, Stromaufnahme, Befestigungslöcher, Bauhöhe, Schaltplan, kein Cinch.
+- **PDF-Korrekturen:** Die Kosten im PDF enthalten Digitalteil und Takt doppelt (Ian Canada ist vorhanden). Ein Amanero/XMOS-Wandler würde mit dem FifoPi als Taktgeber konkurrieren. Lösung B (diyAudio) und C (EMISUKE) sind ohne offene Unterlagen und entfallen. Lösung D (EVO-SABRE) bleibt nur Plan B.
+
+## Rückfragen an GeeDiy (Entwurf 15.12.2026, englisch)
+
+> **Subject:** Questions before purchase – Parallel Version AK4499EXEQ ×2 DAC board (SKU 97969)
+>
+> Hello,
+>
+> I am building a DIY DAC in a custom aluminium case and am considering your "GeeDiy Parallel Version AK4499EXEQ ×2 I²S/DSD DAC Decoder Board (Finished Dual Inputs)". Before I decide, I would be grateful for answers to a few technical questions:
+>
+> 1. **External master clock:** My source is a Raspberry Pi–based chain with a FIFO reclocker (Ian Canada FifoPi), which supplies its own low-noise master clock (22.5792 / 24.576 MHz, 3.3 V HCMOS). Can the board run as a slave on this external MCLK via pin 5 of the I²S input (SYNC ON)? Or does it always use on-board oscillators?
+> 2. **I²S input:** What connector type is used on input 1? What logic level does it expect (3.3 V or 5 V)?
+> 3. **External control:** Apart from the K-port buttons, is there a serial interface (UART or I²C) to set volume, filter, mute and input from an external microcontroller? If so, is the protocol documented?
+> 4. **Settings memory:** Are the touchscreen settings (gain, MCLK, filter, mono mode, volume) kept after a power cycle?
+> 5. **Without display:** Does the board work with the touchscreen disconnected once it has been configured?
+> 6. **Output level:** What is the balanced output voltage at 0 dBFS (at 50 % and 75 % gain)?
+> 7. **Power supply:** What current does each supply input draw (±15 V and the three 9 V AC / 12 V DC inputs)? Can the three auxiliary inputs share one transformer winding?
+> 8. **Mechanics:** Can you send a dimensioned drawing with the mounting hole positions and the maximum component height?
+> 9. **Channel layout:** Is one AK4499EXEQ used per channel in normal stereo operation? And what exactly does the "Mono" setting change?
+>
+> Thank you very much in advance.
+>
+> Best regards,
+> Hilmar Simon
+
+## Antwort GeeDiy
+
+offen

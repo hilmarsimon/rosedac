@@ -51,6 +51,8 @@ Die Punkte USB → I²S, UART und 5 V gelten für jedes fertige Modul am FifoPi 
 
 **Stand:** AKD49S favorisiert, Bestellung nach Antwort auf die Rückfragen.
 
+Weitere Alternative: GeeDiy Dual AK4499EX, siehe `doc/geediy_klaerung.md`.
+
 ## Rückfragen an Acko (Entwurf 15.12.2026, englisch)
 
 > **Subject:** Re: AKD49S – integration questions
