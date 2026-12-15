@@ -30,8 +30,8 @@ Zentrale Parameter (Maße, Laschen, Deckel, Nut, Rippen, Knopf) stehen in `cad/f
 - **Drehknopf:** Alu-Becher Ø50, PMMA-Lichtleiter, Lager 6805-2RS, AS5600 + Magnet, 12 weiße LEDs (PWM ≥ 25 kHz); Knopfplatine mit Schaltplan.
 - **Gehäuse:** Seitenteile als C-Profil mit Rippen außen; Front ↔ Seitenteil über waagerechte Laschen + senkrechte M3-Senkschraube;
   Deckel 5 mm eben mit Feder in Nut im Band, Schaumstoff, Ziernut; hinten von unten verschraubt; Bodenblech 1 mm.
-- **Architektur:** Pi 5 (Renderer + Displays), RP2040 als Master (Bedienung, I²C/SPI zum DAC, UART zum Pi), 3 Ringkerne linear.
-- **DAC:** AckoDAC AKD49S (AK4191 + AK4499EX) mit Ian Canada ReceiverPi DDC II + FifoPi Q7 III; Eigenbau nur Steuer-, Taster-, Knopf- und Eingangsplatine. Siehe `doc/entscheidungen.md`, Platzplan `cad/platzplan.py`.
+- **Architektur:** Pi 5 (Renderer + Displays), RP2040 als Master (Bedienung, UART zum DAC-Controller und zum Pi), 3 Ringkerne linear.
+- **DAC:** AckoDAC AKD49S (AK4191 + AK4499EX, favorisiert, Bestellung offen – `doc/acko_klaerung.md`) mit Ian Canada ReceiverPi DDC II + FifoPi Q7 III; Eigenbau nur Steuer-, Taster-, Knopf- und Eingangsplatine. Siehe `doc/entscheidungen.md`, Platzplan `cad/platzplan.py`.
 - **Nächster Schritt:** Testaufbau Front (Displays, Plexiglas, Knopf) vor der DAC-Bestellung – `test/README.md`.
 
 ## Links (privat)

@@ -22,7 +22,7 @@ PARTS = [
     ("Pi-Netzteil\n5 V/5 A\n(Stahlhaube)", "netz", 72, 122, -30, -75, 28, False),
     ("T1 Digital\n25 VA", "netz", 125, 195, -35, -105, 38, True),
     ("T2 Analog\n30 VA", "netz", 115, 195, -110, -190, 40, True),
-    ("±15 V linear\n(Acko)", "netz", 66, 110, -110, -188, 30, False),
+    ("±15 V + 5 V\nlinear (Acko)", "netz", 66, 110, -110, -188, 30, False),
     # hinten
     ("Eingangsplatine\nRelais-Mux, AES-Übertr.\n(Eigenbau)", "digital", -200, -125, -205, -262, 20, False),
     ("AckoDAC AKD49S\n(Maße ANFRAGEN,\nPlatzhalter 175×102)", "dac", -115, 60, -160, -262, 30, False),
@@ -106,8 +106,10 @@ ax.text(0, f.Z_REAR - 32, f"{W:.0f}", ha="center", va="bottom", fontsize=8)
 ax.annotate("", (W / 2 + 14, f.T), (W / 2 + 14, f.Z_REAR), arrowprops=dict(arrowstyle="<->", lw=0.6))
 ax.text(W / 2 + 17, (f.T + f.Z_REAR) / 2, f"{f.T - f.Z_REAR:.0f}", rotation=90, va="center", fontsize=8)
 notes = ("Signalweg: Coax 1/2, AES (Übertrager) → Relais-Mux (Eingangsplatine) → ReceiverPi DDC II (+ Optical, I²S) → FifoPi Q7 III (Reclocking, MCLK) → "
-         "AKD49S I²S-Direkteingang + ext. MCLK. PC AUDIO IN (USB-B) → USB-Eingang des AKD49S. Ausgänge AKD49S (XLR/Cinch-Option als Stiftleiste) → Einbaubuchsen.\n"
-         "Steuerung: RP2040 ↔ Pi 5 (UART/JSON), RP2040 ↔ AKD49S-Controller (I²C/API: Eingang, Lautstärke AK4191, Filter), Relais, Trigger, Sanftanlauf.\n"
+         "AKD49S I²S-Direkteingang (ohne USB-Einheit, Adapterplatine U.FL) + ext. MCLK 22,5792/24,576 MHz.\n"
+         "PC AUDIO IN (USB-B) → USB-I²S-Modul → FifoPi (Platz offen). "
+         "Ausgänge AKD49S: XLR auf der Platine → Einbaubuchsen verdrahtet, SE/Cinch offen (Acko-Klärung). Versorgung Acko ±15 V + 5 V je ~200 mA.\n"
+         "Steuerung: RP2040 ↔ Pi 5 (UART/JSON), RP2040 ↔ AKD49S-Controller (UART 3,3 V/API: Lautstärke AK4191, Filter, Mute), Relais, Trigger, Sanftanlauf.\n"
          "Gelb: Buchsenkörper hinter der Rückwand, grau: Querleiste. Acko-Maße fehlen (Platzhalter), IC-Maße teils ca. H = Platzhalterhöhe über Bodenblech, "
          f"Innenhöhe {H - f.COVER_T - f.BOT_LIP - f.BOT_T:.0f}.")
 fig.text(0.04, 0.02, notes, fontsize=7.5, va="bottom")
