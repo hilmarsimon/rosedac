@@ -56,6 +56,41 @@ Die Seite wurde per Zusammenfassung gelesen, nicht wörtlich. Alle Zahlen vor de
 
 Fragen 10–12 und die Zeichnung in Frage 9 stammen aus `doc/dac_dokument_auswertung.md`.
 
-## Antwort GeeDiy
+## Antwort GeeDiy (Jonna, 16.12.2026)
+
+| Frage | Antwort | Folge |
+|---|---|---|
+| Externer MCLK | möglich, Einstellung auf der Platine ändern | FifoPi bleibt Taktgeber. Art der Umstellung und Frequenzen offen |
+| I²S Pin 1 | Low = PCM, High = DSD | Bei reinem PCM fest auf Low, sonst vom RP2040/FifoPi gesetzt |
+| UART/I²C | nicht vorhanden | RP2040 steuert nur über die Taster K1–K3 (relativ, ohne Rückmeldung) |
+| Speicher beim Ausschalten | ja | Einmal am Display einstellen (Gain, Filter, Lautstärke) |
+| Betrieb ohne Display | möglich | Display nur zur Einrichtung, kein Ausschnitt im Gehäuse |
+| Ausgangspegel | 5 V × Gain-Einstellung | 50 % = 2,5 V, 75 % = 3,75 V, 80 % = 4 V (RD160: 9 V). Händlermesswerte nur für 50–75 % |
+| Versorgung | ≤ 200 mA je Eingang, ±15 V nur DC, die drei Einzeleingänge dürfen ein Netzteil teilen, 12 V DC empfohlen | Zwei Netzteile: ±15 V DC und 12 V DC |
+| Last, Startlautstärke, ±15-V-Toleranz, Mechanik, Kanalbelegung | nicht beantwortet | Nachfrage |
+
+Bewertung: Die Platine lässt sich mit dem FifoPi als Taktgeber einbinden. Schwächen bleiben die fehlende serielle Steuerung und der Pegel von höchstens etwa 4 V. Da der Aleph P1.7 die Lautstärke regelt, kann die GeeDiy auf festem Pegel laufen. Soll der Frontknopf trotzdem die Lautstärke steuern, zählt der RP2040 die K1/K2-Impulse mit, und die Anzeige kann vom echten Wert abweichen. Vor einer Bestellung braucht es die Maßzeichnung (175 × 164 statt Platzhalter 175 × 102) und die Details zum MCLK.
+
+## Nachfrage an GeeDiy (Entwurf 16.12.2026, englisch)
+
+> **Subject:** Re: Questions before purchase – AK4499EXEQ ×2 DAC board (SKU 97969)
+>
+> Dear Jonna,
+>
+> Thank you very much for your quick and helpful answer. A few points are still open before I can decide:
+>
+> 1. **External MCLK:** How is the board changed for an external MCLK: in the menu, by jumper or by a solder bridge? Which MCLK frequencies are supported (22.5792 MHz and 24.576 MHz, or 45.1584 / 49.152 MHz)? Is MCLK pin 5 then an input?
+> 2. **I²S input:** What connector type is used for input 1 (for example 2.54 mm pin header or IDC)? Is the logic level 3.3 V?
+> 3. **Output level:** Is "5 V × percentage" the balanced output voltage (between hot and cold) at 0 dBFS? What is the minimum load impedance?
+> 4. **Channel layout:** In normal stereo mode, does one board output both channels, with one AK4499EXEQ per channel?
+> 5. **Mechanics:** Could you send a dimensioned drawing (or photo with dimensions) showing the mounting holes, the connector positions and the maximum component height?
+> 6. **±15 V supply:** What tolerance is allowed below the maximum of ±15 V? Is there any required power-up order between the ±15 V and the 12 V supply?
+>
+> Thank you again for your support.
+>
+> Best regards,
+> Hilmar Simon
+
+## Antwort auf die Nachfrage
 
 offen
