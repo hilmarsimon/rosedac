@@ -31,7 +31,7 @@ Zentrale Parameter (Maße, Laschen, Deckel, Nut, Rippen, Knopf) stehen in `cad/f
 - **Gehäuse:** Seitenteile als C-Profil mit Rippen außen; Front ↔ Seitenteil über waagerechte Laschen + senkrechte M3-Senkschraube;
   Deckel 5 mm eben mit Feder in Nut im Band, Schaumstoff, Ziernut; hinten von unten verschraubt; Bodenblech 1 mm.
 - **Architektur:** Pi 5 (Renderer + Displays), RP2040 als Master (Bedienung, UART zum DAC-Controller und zum Pi), 3 Ringkerne linear.
-- **DAC:** AckoDAC AKD49S (AK4191 + AK4499EX, favorisiert, Bestellung offen – `doc/acko_klaerung.md`) mit Ian Canada ReceiverPi DDC II + FifoPi Q7 III; Eigenbau nur Steuer-, Taster-, Knopf- und Eingangsplatine. Siehe `doc/entscheidungen.md`, Platzplan `cad/platzplan.py`.
+- **DAC:** offen zwischen AckoDAC AKD49S (`doc/acko_klaerung.md`), GeeDiy Dual AK4499EX (`doc/geediy_klaerung.md`) und Soekris dam1021-12 (`doc/soekris_klaerung.md`, Platzplan `RD160_Platzplan_dam1021`) mit Ian Canada ReceiverPi DDC II + FifoPi Q7 III; Eigenbau nur Steuer-, Taster-, Knopf- und Eingangsplatine. Siehe `doc/entscheidungen.md`, Platzplan `cad/platzplan.py`.
 - **Nächster Schritt:** Testaufbau Front (Displays, Plexiglas, Knopf) vor der DAC-Bestellung – `test/README.md`.
 
 ## Links (privat)
